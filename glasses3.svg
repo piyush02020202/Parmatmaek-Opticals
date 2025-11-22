@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="titanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c0c0c0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#808080;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#404040;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="titanLens" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.85" />
+      <stop offset="100%" style="stop-color:#b0d4e3;stop-opacity:0.65" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Left lens oval frame -->
+  <ellipse cx="55" cy="100" rx="35" ry="40" fill="url(#titanGrad)" stroke="#1a1a1a" stroke-width="1.5"/>
+  <!-- Left lens glass -->
+  <ellipse cx="55" cy="100" rx="29" ry="34" fill="url(#titanLens)" stroke="#333" stroke-width="0.5"/>
+  <!-- Left shine -->
+  <ellipse cx="43" cy="85" rx="11" ry="14" fill="white" opacity="0.7"/>
+  
+  <!-- Bridge -->
+  <rect x="90" y="96" width="6" height="8" fill="url(#titanGrad)" stroke="#1a1a1a" stroke-width="1" rx="2"/>
+  
+  <!-- Right lens oval frame -->
+  <ellipse cx="145" cy="100" rx="35" ry="40" fill="url(#titanGrad)" stroke="#1a1a1a" stroke-width="1.5"/>
+  <!-- Right lens glass -->
+  <ellipse cx="145" cy="100" rx="29" ry="34" fill="url(#titanLens)" stroke="#333" stroke-width="0.5"/>
+  <!-- Right shine -->
+  <ellipse cx="133" cy="85" rx="11" ry="14" fill="white" opacity="0.7"/>
+  
+  <!-- Left temple curved -->
+  <path d="M 20 108 Q 10 110 5 125" stroke="url(#titanGrad)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Right temple curved -->
+  <path d="M 180 108 Q 190 110 195 125" stroke="url(#titanGrad)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Hinge details -->
+  <circle cx="20" cy="108" r="1.5" fill="#1a1a1a"/>
+  <circle cx="180" cy="108" r="1.5" fill="#1a1a1a"/>
+</svg>

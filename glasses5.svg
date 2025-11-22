@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Left lens -->
+  <circle cx="60" cy="100" r="33" fill="#e8f5e9" stroke="#1a5f7a" stroke-width="2"/>
+  <circle cx="60" cy="100" r="26" fill="#c8e6c9" stroke="#1a5f7a" stroke-width="1.5"/>
+  <circle cx="50" cy="92" r="8" fill="white" opacity="0.5"/>
+  
+  <!-- Bridge -->
+  <line x1="93" y1="100" x2="107" y2="100" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Right lens -->
+  <circle cx="140" cy="100" r="33" fill="#e8f5e9" stroke="#1a5f7a" stroke-width="2"/>
+  <circle cx="140" cy="100" r="26" fill="#c8e6c9" stroke="#1a5f7a" stroke-width="1.5"/>
+  <circle cx="130" cy="92" r="8" fill="white" opacity="0.5"/>
+  
+  <!-- Left temple -->
+  <path d="M 27 100 Q 15 105 8 115" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Right temple -->
+  <path d="M 173 100 Q 185 105 192 115" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

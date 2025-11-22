@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Parmatma Ek Opticals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a0d995;
+        }
+
+        nav a.active {
+            color: #a0d995;
+            font-weight: bold;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f8f9fa;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #1a5f7a;
+            text-decoration: none;
+            margin-right: 0.5rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #999;
+            margin: 0 0.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb3 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #1a5f7a;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #a0d995;
+            padding-bottom: 0.5rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        /* Service Details Grid */
+        .services-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .service-content h3 {
+            color: #1a5f7a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .service-content ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-content li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .service-image {
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .features-list {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #a0d995;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .features-list h4 {
+            color: #1a5f7a;
+            margin-bottom: 1rem;
+        }
+
+        .features-list ul {
+            margin-left: 1.5rem;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-color: #a0d995;
+        }
+
+        .pricing-card h4 {
+            color: #1a5f7a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #a0d995;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .price-description {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card ul {
+            text-align: left;
+            margin-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card li {
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: #a0d995;
+            color: #1a5f7a;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #8bc77a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #1a5f7a;
+            border: 2px solid #1a5f7a;
+        }
+
+        .btn-outline:hover {
+            background-color: #1a5f7a;
+            color: white;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .step-number {
+            background-color: #1a5f7a;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            color: #1a5f7a;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1a5f7a;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #e8f0f5;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            color: #555;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb3 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 8px;
+            margin: 3rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a5f7a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #a0d995;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .services-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .pricing-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">👁️ Parmatma Ek Opticals</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Services</span>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Comprehensive optical care solutions for your perfect vision</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Comprehensive Eye Exam Section -->
+        <section class="section">
+            <h2 class="section-title">Comprehensive Eye Examination</h2>
+            <div class="services-detail-grid">
+                <div class="service-content">
+                    <h3>Professional Eye Testing</h3>
+                    <p>Our certified optometrists perform thorough eye examinations using state-of-the-art technology to assess your vision and eye health. We screen for common eye conditions and provide accurate prescriptions.</p>
+                    
+                    <div class="features-list">
+                        <h4>What's Included:</h4>
+                        <ul>
+                            <li>Visual acuity testing</li>
+                            <li>Refraction assessment</li>
+                            <li>Intraocular pressure measurement</li>
+                            <li>Retinal examination</li>
+                            <li>Color vision testing</li>
+                            <li>Digital eye imaging</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Duration:</strong> 45-60 minutes</p>
+                    <p><strong>Frequency:</strong> Recommended annually or as advised by optometrist</p>
+                </div>
+                <div class="service-image">👁️</div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Basic Eye Exam</h4>
+                    <div class="price">₹499</div>
+                    <div class="price-description">Standard vision check</div>
+                    <ul>
+                        <li>Vision testing</li>
+                        <li>Refraction</li>
+                        <li>Eye pressure check</li>
+                    </ul>
+                    <button class="btn">Learn More</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Advanced Exam</h4>
+                    <div class="price">₹999</div>
+                    <div class="price-description">Comprehensive analysis</div>
+                    <ul>
+                        <li>All basic tests</li>
+                        <li>Retinal imaging</li>
+                        <li>Digital analysis</li>
+                    </ul>
+                    <button class="btn">Learn More</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Children's Exam</h4>
+                    <div class="price">₹599</div>
+                    <div class="price-description">Age-appropriate testing</div>
+                    <ul>
+                        <li>Play-based testing</li>
+                        <li>Developmental check</li>
+                        <li>Amblyopia screening</li>
+                    </ul>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eyeglass Prescription Fulfillment -->
+        <section class="section">
+            <h2 class="section-title">Eyeglass Prescription Fulfillment</h2>
+            <div class="services-detail-grid">
+                <div class="service-image">👓</div>
+                <div class="service-content">
+                    <h3>Custom Eyeglasses</h3>
+                    <p>We provide high-quality eyeglasses customized to your prescription and style preferences. Our expert staff assists you in selecting the perfect frames and lenses for your lifestyle.</p>
+                    
+                    <div class="features-list">
+                        <h4>Services Offered:</h4>
+                        <ul>
+                            <li>Frame selection assistance</li>
+                            <li>Lens type options (single vision, bifocal, progressive)</li>
+                            <li>Lens coatings (anti-reflective, blue light, UV protection)</li>
+                            <li>Frame fitting and adjustment</li>
+                            <li>Warranty and guarantee</li>
+                            <li>Follow-up care and replacements</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Frame Selection:</strong> We offer frames from leading designers and brands</p>
+                    <p><strong>Turnaround Time:</strong> 3-7 business days</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1a5f7a; margin-top: 2rem; margin-bottom: 1rem;">Lens Options</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Single Vision Lenses</h4>
+                    <div class="price">₹1,999</div>
+                    <div class="price-description">Basic prescription lens</div>
+                    <ul>
+                        <li>Clear vision at distance</li>
+                        <li>Standard quality</li>
+                        <li>For general use</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Bifocal Lenses</h4>
+                    <div class="price">₹3,499</div>
+                    <div class="price-description">Two-vision lens</div>
+                    <ul>
+                        <li>Distance + reading</li>
+                        <li>Clear line visible</li>
+                        <li>Affordable option</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Progressive Lenses</h4>
+                    <div class="price">₹5,999</div>
+                    <div class="price-description">Premium multi-vision</div>
+                    <ul>
+                        <li>Distance + intermediate + near</li>
+                        <li>No visible lines</li>
+                        <li>Seamless transition</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Lens Services -->
+        <section class="section">
+            <h2 class="section-title">Contact Lens Services</h2>
+            <div class="services-detail-grid">
+                <div class="service-content">
+                    <h3>Professional Fitting & Supply</h3>
+                    <p>Our contact lens specialists provide expert fitting services for various types of contact lenses. We ensure proper fit, comfort, and prescription accuracy for optimal vision.</p>
+                    
+                    <div class="features-list">
+                        <h4>Lens Types Available:</h4>
+                        <ul>
+                            <li>Soft daily disposables</li>
+                            <li>Monthly replacement lenses</li>
+                            <li>Extended wear lenses</li>
+                            <li>Color contact lenses</li>
+                            <li>Toric lenses (for astigmatism)</li>
+                            <li>Bifocal contact lenses</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Fitting Includes:</strong> Corneal measurement, fit evaluation, comfort check, and training on insertion/removal</p>
+                    <p><strong>Follow-up Visits:</strong> Complimentary after fitting</p>
+                </div>
+                <div class="service-image">📋</div>
+            </div>
+
+            <h3 style="color: #1a5f7a; margin-top: 2rem; margin-bottom: 1rem;">Contact Lens Packages</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Fitting Only</h4>
+                    <div class="price">₹399</div>
+                    <div class="price-description">Professional fitting service</div>
+                    <ul>
+                        <li>Corneal measurement</li>
+                        <li>Trial lenses</li>
+                        <li>Wear training</li>
+                    </ul>
+                    <button class="btn">Book</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Monthly Lenses</h4>
+                    <div class="price">₹899</div>
+                    <div class="price-description">Per box (6 lenses)</div>
+                    <ul>
+                        <li>Premium comfort</li>
+                        <li>Easy maintenance</li>
+                        <li>Good durability</li>
+                    </ul>
+                    <button class="btn">Order</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Daily Disposables</h4>
+                    <div class="price">₹1,299</div>
+                    <div class="price-description">Per box (30 lenses)</div>
+                    <ul>
+                        <li>Ultimate convenience</li>
+                        <li>Fresh lens daily</li>
+                        <li>Hygienic solution</li>
+                    </ul>
+                    <button class="btn">Order</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frame & Lens Adjustment -->
+        <section class="section">
+            <h2 class="section-title">Frame & Lens Adjustments</h2>
+            <div class="services-detail-grid">
+                <div class="service-image">🔧</div>
+                <div class="service-content">
+                    <h3>Quick Repair & Maintenance</h3>
+                    <p>We provide professional repair and adjustment services for all types of eyewear. Our technicians can handle frame damage, lens scratches, and fit adjustments quickly and efficiently.</p>
+                    
+                    <div class="features-list">
+                        <h4>Services Include:</h4>
+                        <ul>
+                            <li>Frame straightening and alignment</li>
+                            <li>Nose pad replacement</li>
+                            <li>Temple arm repair</li>
+                            <li>Lens replacement</li>
+                            <li>Hinge repair/replacement</li>
+                            <li>Lens polishing</li>
+                            <li>Cleaning and maintenance</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Turnaround Time:</strong> Same-day or next-day depending on repair complexity</p>
+                    <p><strong>Warranty:</strong> 30-day guarantee on all repairs</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1a5f7a; margin-top: 2rem; margin-bottom: 1rem;">Repair Services</h3>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Assessment</h4>
+                    <p>We inspect your eyewear and determine the repair needed</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Quote</h4>
+                    <p>Provide you with pricing and estimated time</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Repair</h4>
+                    <p>Our technicians perform the repair carefully</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Quality Check</h4>
+                    <p>Ensure your eyewear meets quality standards</p>
+                </div>
+            </div>
+
+            <div class="pricing-grid" style="margin-top: 2rem;">
+                <div class="pricing-card">
+                    <h4>Minor Repairs</h4>
+                    <div class="price">₹199-₹499</div>
+                    <div class="price-description">Quick fixes</div>
+                    <ul>
+                        <li>Nose pad replacement</li>
+                        <li>Screw tightening</li>
+                        <li>Cleaning</li>
+                    </ul>
+                    <button class="btn">Service</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Major Repairs</h4>
+                    <div class="price">₹699-₹1,499</div>
+                    <div class="price-description">Complex work</div>
+                    <ul>
+                        <li>Hinge replacement</li>
+                        <li>Frame bending</li>
+                        <li>Lens replacement</li>
+                    </ul>
+                    <button class="btn">Service</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Polish & Coating</h4>
+                    <div class="price">₹299</div>
+                    <div class="price-description">Lens enhancement</div>
+                    <ul>
+                        <li>Scratch removal</li>
+                        <li>Anti-glare coating</li>
+                        <li>Protective coating</li>
+                    </ul>
+                    <button class="btn">Service</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prescription Sunglasses -->
+        <section class="section">
+            <h2 class="section-title">Prescription Sunglasses</h2>
+            <div class="services-detail-grid">
+                <div class="service-content">
+                    <h3>Custom Prescription Eyewear</h3>
+                    <p>Enjoy perfect vision with style. Our prescription sunglasses combine your exact vision correction with fashionable frames and premium UV protection.</p>
+                    
+                    <div class="features-list">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>100% UV protection (UV400)</li>
+                            <li>Polarized lens options</li>
+                            <li>Photochromic (light-reactive) lenses</li>
+                            <li>Mirrored coating options</li>
+                            <li>Designer frame collections</li>
+                            <li>Customizable styles</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Ideal For:</strong> Outdoor activities, driving, sports, beach, and everyday wear</p>
+                    <p><strong>Customization:</strong> All lens types can be combined with your prescription</p>
+                </div>
+                <div class="service-image">☀️</div>
+            </div>
+
+            <h3 style="color: #1a5f7a; margin-top: 2rem; margin-bottom: 1rem;">Sunglasses Options</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Basic Prescription</h4>
+                    <div class="price">₹3,499</div>
+                    <div class="price-description">Single vision sunglasses</div>
+                    <ul>
+                        <li>UV 400 protection</li>
+                        <li>Standard frames</li>
+                        <li>Clear tinted lens</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Polarized Premium</h4>
+                    <div class="price">₹5,499</div>
+                    <div class="price-description">Glare reduction</div>
+                    <ul>
+                        <li>Polarized lenses</li>
+                        <li>Designer frames</li>
+                        <li>Enhanced clarity</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Photochromic</h4>
+                    <div class="price">₹6,999</div>
+                    <div class="price-description">Light-reactive lenses</div>
+                    <ul>
+                        <li>Auto-darkening</li>
+                        <li>Indoor compatible</li>
+                        <li>Premium protection</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Children's Eye Care -->
+        <section class="section">
+            <h2 class="section-title">Children's Eye Care</h2>
+            <div class="services-detail-grid">
+                <div class="service-image">👨‍👩‍👧‍👦</div>
+                <div class="service-content">
+                    <h3>Specialized Care for Kids</h3>
+                    <p>Our optometrists specialize in children's eye examinations and vision care. We use play-based testing methods and screen for common childhood vision problems.</p>
+                    
+                    <div class="features-list">
+                        <h4>Services Provided:</h4>
+                        <ul>
+                            <li>Age-appropriate vision testing</li>
+                            <li>Amblyopia (lazy eye) screening</li>
+                            <li>Eye coordination testing</li>
+                            <li>School vision screening</li>
+                            <li>Durable, colorful frames</li>
+                            <li>Anti-scratch lens coatings</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Recommended Age:</strong> First exam at age 6 months, then annually</p>
+                    <p><strong>Our Approach:</strong> Friendly, patient-focused, and child-comfortable environment</p>
+                </div>
+            </div>
+
+            <h3 style="color: #1a5f7a; margin-top: 2rem; margin-bottom: 1rem;">Children's Packages</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Eye Exam (Kids)</h4>
+                    <div class="price">₹399</div>
+                    <div class="price-description">Up to 12 years</div>
+                    <ul>
+                        <li>Play-based testing</li>
+                        <li>Vision assessment</li>
+                        <li>Parent consultation</li>
+                    </ul>
+                    <button class="btn">Book</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>Kids Frames Set</h4>
+                    <div class="price">₹1,999</div>
+                    <div class="price-description">Frame + lenses</div>
+                    <ul>
+                        <li>Colorful designs</li>
+                        <li>Durable material</li>
+                        <li>Anti-scratch coating</li>
+                    </ul>
+                    <button class="btn">Select</button>
+                </div>
+                <div class="pricing-card">
+                    <h4>School Vision Program</h4>
+                    <div class="price">₹299</div>
+                    <div class="price-description">Screening only</div>
+                    <ul>
+                        <li>Vision check</li>
+                        <li>Report card</li>
+                        <li>Parent notification</li>
+                    </ul>
+                    <button class="btn">Enroll</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Experience Clear Vision?</h2>
+            <p>Visit Parmatma Ek Opticals today for comprehensive eye care and premium eyewear solutions.</p>
+            <button class="btn" onclick="document.querySelector('footer').scrollIntoView({behavior: 'smooth'})">Contact Us</button>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>How often should I get an eye exam?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We recommend annual eye exams for most adults. Children and seniors may need more frequent visits. People with eye conditions or wearing prescription lenses should consult their optometrist for the best schedule.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>Can I use my old prescription for new glasses?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We recommend getting a fresh eye exam before purchasing new eyeglasses. Your prescription can change over time, and a new exam ensures you get the most accurate correction for clear vision.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>What is the warranty on eyeglasses?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    All eyeglasses purchased from us come with a 1-year manufacturer's warranty covering defects in materials and workmanship. Frame adjustments and minor repairs are covered for 30 days.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>Do you offer insurance benefits?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We accept most vision insurance plans. Please bring your insurance card to your appointment, and our staff will help process your benefits. We also offer financing options for uninsured customers.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>What should I bring to my eye exam?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Please bring a valid photo ID, your insurance card (if applicable), and any current eyeglasses or contact lens prescription. This helps us provide accurate care and process benefits efficiently.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span>How long does it take to get new glasses?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Standard eyeglasses typically take 3-5 business days. Rush orders are available for an additional fee, with turnaround times as fast as same-day in some cases. Contact us for specific timelines.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Parmatma Ek Opticals</h4>
+                    <p>Your trusted optical care provider since 2004</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="index.html#products">Products</a>
+                    <a href="index.html#about">About Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 (555) 123-4567<br>
+                    📧 info@parmatmaekopticals.com<br>
+                    📍 123 Vision Street, Optical City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Parmatma Ek Opticals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent === 'Book Now' || this.textContent === 'Book' || this.textContent === 'Order' || this.textContent === 'Select' || this.textContent === 'Service' || this.textContent === 'Enroll') {
+                    alert('Booking service: ' + this.closest('.pricing-card').querySelector('h4').textContent);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="kidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b9d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="kidLens" cx="35%" cy="35%" r="75%">
+      <stop offset="0%" style="stop-color:#ffe4f5;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#ffb3d9;stop-opacity:0.6" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Left hexagon frame -->
+  <polygon points="55,65 78,80 78,120 55,135 32,120 32,80" fill="url(#kidGrad)" stroke="#c71585" stroke-width="1.5"/>
+  <!-- Left lens -->
+  <polygon points="55,73 70,82 70,118 55,127 40,118 40,82" fill="url(#kidLens)" stroke="#333" stroke-width="0.5"/>
+  <!-- Left shine -->
+  <circle cx="50" cy="90" r="9" fill="white" opacity="0.6"/>
+  
+  <!-- Bridge -->
+  <rect x="86" y="98" width="6" height="8" fill="url(#kidGrad)" stroke="#c71585" stroke-width="1" rx="2"/>
+  
+  <!-- Right hexagon frame -->
+  <polygon points="145,65 168,80 168,120 145,135 122,120 122,80" fill="url(#kidGrad)" stroke="#c71585" stroke-width="1.5"/>
+  <!-- Right lens -->
+  <polygon points="145,73 160,82 160,118 145,127 130,118 130,82" fill="url(#kidLens)" stroke="#333" stroke-width="0.5"/>
+  <!-- Right shine -->
+  <circle cx="140" cy="90" r="9" fill="white" opacity="0.6"/>
+  
+  <!-- Left temple -->
+  <path d="M 32 105 Q 20 112 8 125" stroke="url(#kidGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Right temple -->
+  <path d="M 168 105 Q 180 112 192 125" stroke="url(#kidGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

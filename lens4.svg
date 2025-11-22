@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="highIndex" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" style="stop-color:#fffde7;stop-opacity:0.9" />
+      <stop offset="50%" style="stop-color:#f1f8e9;stop-opacity:0.7" />
+      <stop offset="100%" style="stop-color:#c6ff00;stop-opacity:0.4" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer lens frame -->
+  <circle cx="100" cy="100" r="90" fill="#f0f4c3" stroke="#33691e" stroke-width="2.5"/>
+  
+  <!-- Lens interior with high-index appearance -->
+  <circle cx="100" cy="100" r="82" fill="url(#highIndex)" stroke="#1b5e20" stroke-width="1"/>
+  
+  <!-- Thin lens curvature lines (representing thickness) -->
+  <path d="M 50 100 Q 100 85 150 100" fill="none" stroke="#7cb342" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 50 100 Q 100 115 150 100" fill="none" stroke="#8bc34a" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Anti-scratch coating shimmer -->
+  <path d="M 55 95 L 85 105" fill="none" stroke="#c6ff00" stroke-width="1" opacity="0.3"/>
+  <path d="M 115 95 L 145 105" fill="none" stroke="#c6ff00" stroke-width="1" opacity="0.3"/>
+  <path d="M 60 120 L 90 130" fill="none" stroke="#9ccc65" stroke-width="0.8" opacity="0.2"/>
+  
+  <!-- Multiple glare reflections (bright white highlights) -->
+  <ellipse cx="72" cy="78" rx="22" ry="28" fill="white" opacity="0.8"/>
+  <ellipse cx="125" cy="118" rx="16" ry="20" fill="white" opacity="0.4"/>
+  <circle cx="100" cy="140" r="6" fill="white" opacity="0.2"/>
+  
+  <!-- Lens profile indicator -->
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#33691e" stroke-width="0.5" opacity="0.3"/>
+</svg>

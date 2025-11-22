@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <defs>
+    <linearGradient id="kitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Tool case/box -->
+  <rect x="30" y="35" width="140" height="100" rx="8" fill="url(#kitGrad)" stroke="#2e7d32" stroke-width="2"/>
+  
+  <!-- Case lid highlight -->
+  <ellipse cx="100" cy="45" rx="60" ry="15" fill="white" opacity="0.3"/>
+  
+  <!-- Compartments divider -->
+  <line x1="100" y1="40" x2="100" y2="130" stroke="#558b2f" stroke-width="1.5" opacity="0.5"/>
+  
+  <!-- Left compartment tools -->
+  <!-- Screwdriver -->
+  <g transform="translate(50, 60)">
+    <line x1="0" y1="0" x2="0" y2="30" stroke="#d32f2f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="#ffb74d"/>
+  </g>
+  
+  <!-- Allen wrench -->
+  <g transform="translate(65, 65)">
+    <line x1="0" y1="0" x2="15" y2="0" stroke="#1976d2" stroke-width="2.5"/>
+    <line x1="15" y1="0" x2="15" y2="20" stroke="#1976d2" stroke-width="2.5"/>
+    <circle cx="15" cy="0" r="2.5" fill="#1565c0"/>
+  </g>
+  
+  <!-- Right compartment tools -->
+  <!-- Nose pad replacement tool -->
+  <g transform="translate(130, 60)">
+    <rect x="-3" y="0" width="6" height="8" fill="#ff6f00" stroke="#e65100" stroke-width="1"/>
+    <line x1="0" y1="8" x2="0" y2="28" stroke="#757575" stroke-width="2"/>
+  </g>
+  
+  <!-- Spring tool -->
+  <g transform="translate(145, 65)">
+    <path d="M 0 0 Q 3 5 0 10 Q -3 15 0 20" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Bottom: replacement parts -->
+  <g transform="translate(45, 105)">
+    <!-- Nose pads -->
+    <circle cx="5" cy="5" r="3" fill="#b39ddb" stroke="#7e57c2" stroke-width="0.5"/>
+    <circle cx="18" cy="5" r="3" fill="#b39ddb" stroke="#7e57c2" stroke-width="0.5"/>
+  </g>
+  
+  <!-- Screws compartment -->
+  <g transform="translate(120, 105)">
+    <rect x="0" y="0" width="30" height="20" rx="3" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+    <circle cx="8" cy="8" r="2" fill="#37474f"/>
+    <circle cx="15" cy="8" r="2" fill="#37474f"/>
+    <circle cx="22" cy="8" r="2" fill="#37474f"/>
+    <circle cx="8" cy="15" r="2" fill="#37474f"/>
+    <circle cx="15" cy="15" r="2" fill="#37474f"/>
+  </g>
+  
+  <!-- Label on case -->
+  <text x="100" y="155" font-size="11" fill="#1b5e20" text-anchor="middle" font-weight="bold">REPAIR KIT</text>
+  
+  <!-- Product title -->
+  <text x="100" y="190" font-size="13" fill="#333" text-anchor="middle" font-weight="bold">Repair Toolkit</text>
+  <text x="100" y="210" font-size="10" fill="#666" text-anchor="middle">Professional Tools</text>
+  <text x="100" y="225" font-size="9" fill="#999" text-anchor="middle">&amp; Replacement Parts</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="acGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d2691e;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="acLens" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#f5f5f5;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#d4c5b9;stop-opacity:0.7" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Left lens acetate frame -->
+  <rect x="20" y="70" width="50" height="60" fill="url(#acGrad)" stroke="#4a2511" stroke-width="1.5" rx="8"/>
+  <!-- Left lens glass -->
+  <rect x="26" y="76" width="38" height="48" fill="url(#acLens)" stroke="#333" stroke-width="0.5" rx="5"/>
+  <!-- Left shine -->
+  <ellipse cx="32" cy="82" rx="10" ry="12" fill="white" opacity="0.5"/>
+  
+  <!-- Bridge -->
+  <rect x="70" y="95" width="8" height="10" fill="url(#acGrad)" stroke="#4a2511" stroke-width="1" rx="2"/>
+  
+  <!-- Right lens acetate frame -->
+  <rect x="80" y="70" width="50" height="60" fill="url(#acGrad)" stroke="#4a2511" stroke-width="1.5" rx="8"/>
+  <!-- Right lens glass -->
+  <rect x="86" y="76" width="38" height="48" fill="url(#acLens)" stroke="#333" stroke-width="0.5" rx="5"/>
+  <!-- Right shine -->
+  <ellipse cx="92" cy="82" rx="10" ry="12" fill="white" opacity="0.5"/>
+  
+  <!-- Left temple -->
+  <path d="M 20 95 Q 10 105 5 125" stroke="url(#acGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Right temple -->
+  <path d="M 180 95 Q 190 105 5 125" stroke="url(#acGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

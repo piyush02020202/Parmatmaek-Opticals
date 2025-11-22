@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Parmatma Ek Opticals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a0d995;
+        }
+
+        nav a.active {
+            color: #a0d995;
+            font-weight: bold;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f8f9fa;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #1a5f7a;
+            text-decoration: none;
+            margin-right: 0.5rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #999;
+            margin: 0 0.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb3 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background-color: #f8f9fa;
+            padding: 2rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .filters-wrapper {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: bold;
+            color: #1a5f7a;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .filter-group button {
+            padding: 0.5rem 1.5rem;
+            background-color: #1a5f7a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .filter-group button:hover {
+            background-color: #0f3f52;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            color: #1a5f7a;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #1a5f7a;
+            color: white;
+            border-color: #1a5f7a;
+        }
+
+        /* Products Grid */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            border-color: #a0d995;
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #a0d995;
+            color: #1a5f7a;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-badge.sale {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .product-badge.new {
+            background-color: #4ecdc4;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: #999;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            color: #1a5f7a;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-rating {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .star {
+            color: #ffc107;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.5rem;
+            color: #a0d995;
+            font-weight: bold;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-percent {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #a0d995;
+            color: #1a5f7a;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #8bc77a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #1a5f7a;
+            border: 2px solid #1a5f7a;
+        }
+
+        .btn-outline:hover {
+            background-color: #1a5f7a;
+            color: white;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .product-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-wishlist {
+            background-color: white;
+            border: 2px solid #a0d995;
+            color: #a0d995;
+            padding: 0.6rem;
+            min-width: 45px;
+        }
+
+        .btn-wishlist:hover {
+            background-color: #a0d995;
+            color: #1a5f7a;
+        }
+
+        /* Sidebar */
+        .products-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .sidebar {
+            display: none;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #1a5f7a;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover {
+            background-color: #1a5f7a;
+            color: white;
+        }
+
+        .pagination .active {
+            background-color: #1a5f7a;
+            color: white;
+            border-color: #1a5f7a;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8cb3 100%);
+            color: white;
+            padding: 3rem 0;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .featured-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a5f7a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #a0d995;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .filters-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                width: 100%;
+            }
+
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .category-tabs {
+                justify-content: center;
+            }
+        }
+
+        /* Cart & Payment Styles */
+        .cart-icon {
+            cursor: pointer;
+            font-size: 1.5rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .cart-icon:hover {
+            color: #a0d995;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #a0d995;
+            color: #1a5f7a;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #1a5f7a;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: #1a5f7a;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #1a5f7a;
+        }
+
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            color: #1a5f7a;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: #a0d995;
+            font-weight: bold;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+
+        .qty-btn {
+            background: #e0e0e0;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background: #1a5f7a;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #ff5252;
+        }
+
+        .cart-summary {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #1a5f7a;
+            padding-top: 1rem;
+            font-weight: bold;
+            color: #1a5f7a;
+            font-size: 1.3rem;
+        }
+
+        .payment-methods {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-methods h3 {
+            color: #1a5f7a;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+        }
+
+        .payment-option:hover {
+            border-color: #a0d995;
+            background-color: #f8f9fa;
+        }
+
+        .payment-option.selected {
+            border-color: #a0d995;
+            background-color: #a0d995;
+            color: white;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .upi-input {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .upi-input.show {
+            display: block;
+        }
+
+        .upi-input input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel {
+            background-color: #e0e0e0;
+            color: #333;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #d0d0d0;
+        }
+
+        .btn-pay {
+            background-color: #a0d995;
+            color: #1a5f7a;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-pay:hover {
+            background-color: #8bc77a;
+        }
+
+        .btn-pay:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">👁️ Parmatma Ek Opticals</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="cart.html">🛒 Cart <span class="cart-count" style="position: static; display: inline-block; margin-left: 0.25rem;">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Products</span>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Premium eyewear and optical products for every lifestyle</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price">Price Range:</label>
+                    <select id="price">
+                        <option value="all">All Prices</option>
+                        <option value="0-2000">₹0 - ₹2,000</option>
+                        <option value="2000-5000">₹2,000 - ₹5,000</option>
+                        <option value="5000-10000">₹5,000 - ₹10,000</option>
+                        <option value="10000+">₹10,000+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button onclick="alert('Filters applied!')">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-btn active" onclick="filterCategory('all')">All Products</button>
+            <button class="category-btn" onclick="filterCategory('frames')">Frames</button>
+            <button class="category-btn" onclick="filterCategory('sunglasses')">Sunglasses</button>
+            <button class="category-btn" onclick="filterCategory('lenses')">Lenses</button>
+            <button class="category-btn" onclick="filterCategory('accessories')">Accessories</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container">
+            <!-- Eyeglasses Products -->
+            <div class="product-card" data-category="frames">
+                <div class="product-image">
+                    <img src="glasses1.svg" alt="Classic Metal Frames" style="width: 100%; height: 100%; object-fit: contain;">
+                    <span class="product-badge new">NEW</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Eyeglasses</div>
+                    <div class="product-name">Classic Metal Frames</div>
+                    <div class="product-description">Elegant metal frames with anti-reflective coating</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(248 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹2,499</span>
+                        <span class="original-price">₹3,999</span>
+                        <span class="discount-percent">37%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="frames">
+                <div class="product-image">
+                    <img src="glasses2.svg" alt="Stylish Acetate Frames" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Eyeglasses</div>
+                    <div class="product-name">Stylish Acetate Frames</div>
+                    <div class="product-description">Modern acetate design in multiple colors</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(156 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,899</span>
+                        <span class="original-price">₹2,799</span>
+                        <span class="discount-percent">32%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="frames">
+                <div class="product-image">
+                    <img src="glasses3.svg" alt="Titanium Lightweight Frames" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Eyeglasses</div>
+                    <div class="product-name">Titanium Lightweight Frames</div>
+                    <div class="product-description">Ultra-light titanium construction for comfort</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(324 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹4,499</span>
+                        <span class="original-price">₹5,999</span>
+                        <span class="discount-percent">25%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="frames">
+                <div class="product-image">
+                    <img src="glasses4.svg" alt="Kids Colorful Frames" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Eyeglasses</div>
+                    <div class="product-name">Kids Colorful Frames</div>
+                    <div class="product-description">Durable and fun frames for children</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(98 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,299</span>
+                        <span class="original-price">₹1,999</span>
+                        <span class="discount-percent">35%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sunglasses Products -->
+            <div class="product-card" data-category="sunglasses">
+                <div class="product-image">
+                    <img src="sunglasses1.svg" alt="Polarized UV Protection Sunglasses" style="width: 100%; height: 100%; object-fit: contain;">
+                    <span class="product-badge sale">SALE</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Sunglasses</div>
+                    <div class="product-name">Polarized UV Protection</div>
+                    <div class="product-description">100% UV protection with polarized lenses</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(412 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹3,999</span>
+                        <span class="original-price">₹6,999</span>
+                        <span class="discount-percent">43%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="sunglasses">
+                <div class="product-image">
+                    <img src="sunglasses2.svg" alt="Designer Fashion Shades" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Sunglasses</div>
+                    <div class="product-name">Designer Fashion Shades</div>
+                    <div class="product-description">Premium designer sunglasses collection</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(287 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹5,499</span>
+                        <span class="original-price">₹7,999</span>
+                        <span class="discount-percent">31%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="sunglasses">
+                <div class="product-image">
+                    <img src="sunglasses3.svg" alt="Sport Wrap Sunglasses" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Sunglasses</div>
+                    <div class="product-name">Sport Wrap Sunglasses</div>
+                    <div class="product-description">Perfect for outdoor sports and activities</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(189 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹2,999</span>
+                        <span class="original-price">₹4,499</span>
+                        <span class="discount-percent">33%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="sunglasses">
+                <div class="product-image">
+                    <img src="sunglasses4.svg" alt="Photochromic Smart Lenses" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Sunglasses</div>
+                    <div class="product-name">Photochromic Smart Lenses</div>
+                    <div class="product-description">Auto-darkening lenses for indoor and outdoor</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(356 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹6,999</span>
+                        <span class="original-price">₹9,499</span>
+                        <span class="discount-percent">26%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lens Products -->
+            <div class="product-card" data-category="lenses">
+                <div class="product-image">
+                    <img src="lens1.svg" alt="Anti-Reflective Coating" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenses</div>
+                    <div class="product-name">Anti-Reflective Coating</div>
+                    <div class="product-description">Reduces glare and reflections for clarity</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(234 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,499</span>
+                        <span class="original-price">₹2,299</span>
+                        <span class="discount-percent">35%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lenses">
+                <div class="product-image">
+                    <img src="lens2.svg" alt="Blue Light Filter Lenses" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenses</div>
+                    <div class="product-name">Blue Light Filter Lenses</div>
+                    <div class="product-description">Reduces digital eye strain from screens</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(445 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,999</span>
+                        <span class="original-price">₹3,199</span>
+                        <span class="discount-percent">38%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lenses">
+                <div class="product-image">
+                    <img src="lens3.svg" alt="Progressive Multifocal" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenses</div>
+                    <div class="product-name">Progressive Multifocal</div>
+                    <div class="product-description">Seamless vision at all distances</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(567 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹3,999</span>
+                        <span class="original-price">₹5,999</span>
+                        <span class="discount-percent">33%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lenses">
+                <div class="product-image">
+                    <img src="lens4.svg" alt="High-Index Thin Lenses" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Lenses</div>
+                    <div class="product-name">High-Index Thin Lenses</div>
+                    <div class="product-description">Thinner and lighter for strong prescriptions</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(312 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹2,999</span>
+                        <span class="original-price">₹4,499</span>
+                        <span class="discount-percent">33%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Products -->
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="accessories1.svg" alt="Lens Cleaning Kit" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <div class="product-name">Lens Cleaning Kit</div>
+                    <div class="product-description">Complete cleaning solution for eyewear</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(523 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹299</span>
+                        <span class="original-price">₹499</span>
+                        <span class="discount-percent">40%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="accessories2.svg" alt="Premium Eyewear Case" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <div class="product-name">Premium Eyewear Case</div>
+                    <div class="product-description">Protective hard case for your glasses</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(289 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹599</span>
+                        <span class="original-price">₹999</span>
+                        <span class="discount-percent">40%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="accessories3.svg" alt="Eyewear Repair Kit" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <div class="product-name">Eyewear Repair Kit</div>
+                    <div class="product-description">Tools for minor frame adjustments</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★☆</span>
+                        <span>(178 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹399</span>
+                        <span class="original-price">₹699</span>
+                        <span class="discount-percent">43%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="accessories4.svg" alt="Designer Eyewear Strap" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <div class="product-name">Designer Eyewear Strap</div>
+                    <div class="product-description">Fashionable cord to keep glasses secure</div>
+                    <div class="product-rating">
+                        <span class="star">★★★★★</span>
+                        <span>(201 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹449</span>
+                        <span class="original-price">₹799</span>
+                        <span class="discount-percent">44%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn">Add to Cart</button>
+                        <button class="btn-wishlist">♡</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <span class="active">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#">Next →</a>
+        </div>
+
+        <!-- Featured Section -->
+        <section class="featured-section">
+            <h2>Exclusive Collection</h2>
+            <p>Discover our premium collection of designer eyewear and limited-edition styles available only at Parmatma Ek Opticals</p>
+            <button class="btn" onclick="alert('Viewing exclusive collection')">Explore Now</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Parmatma Ek Opticals</h4>
+                    <p>Your trusted optical care provider since 2004</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="products.html">Products</a>
+                    <a href="index.html#about">About Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 +91 8806115215<br>
+                    📧 info@parmatmaekopticals.com<br>
+                    📍Behind ST BusStand Mauda, Nagpur, 441104</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Parmatma Ek Opticals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data with prices and ratings for sorting
+        const productData = {
+            'Classic Metal Frames': { price: 2499, originalPrice: 3999, rating: 5, reviews: 248 },
+            'Stylish Acetate Frames': { price: 1899, originalPrice: 2799, rating: 4, reviews: 156 },
+            'Titanium Lightweight Frames': { price: 4499, originalPrice: 5999, rating: 5, reviews: 324 },
+            'Kids Colorful Frames': { price: 1299, originalPrice: 1999, rating: 4, reviews: 98 },
+            'Polarized UV Protection': { price: 3999, originalPrice: 6999, rating: 5, reviews: 412 },
+            'Designer Fashion Shades': { price: 5499, originalPrice: 7999, rating: 5, reviews: 287 },
+            'Sport Wrap Sunglasses': { price: 2999, originalPrice: 4499, rating: 4, reviews: 189 },
+            'Photochromic Smart Lenses': { price: 6999, originalPrice: 9499, rating: 5, reviews: 356 },
+            'Anti-Reflective Coating': { price: 1499, originalPrice: 2299, rating: 4, reviews: 234 },
+            'Blue Light Filter Lenses': { price: 1999, originalPrice: 3199, rating: 5, reviews: 445 },
+            'Progressive Multifocal': { price: 3999, originalPrice: 5999, rating: 5, reviews: 567 },
+            'High-Index Thin Lenses': { price: 2999, originalPrice: 4499, rating: 4, reviews: 312 },
+            'Lens Cleaning Kit': { price: 299, originalPrice: 499, rating: 5, reviews: 523 },
+            'Premium Eyewear Case': { price: 599, originalPrice: 999, rating: 5, reviews: 289 },
+            'Eyewear Repair Kit': { price: 399, originalPrice: 699, rating: 4, reviews: 178 },
+            'Designer Eyewear Strap': { price: 449, originalPrice: 799, rating: 5, reviews: 201 }
+        };
+
+        // Sorting function
+        function sortProducts(sortType) {
+            const products = Array.from(document.querySelectorAll('.product-card'));
+            const container = document.querySelector('.products-container');
+
+            products.sort((a, b) => {
+                const nameA = a.querySelector('.product-name').textContent;
+                const nameB = b.querySelector('.product-name').textContent;
+                const priceA = productData[nameA]?.price || 0;
+                const priceB = productData[nameB]?.price || 0;
+                const reviewsA = productData[nameA]?.reviews || 0;
+                const reviewsB = productData[nameB]?.reviews || 0;
+
+                switch(sortType) {
+                    case 'price-low':
+                        return priceA - priceB;
+                    case 'price-high':
+                        return priceB - priceA;
+                    case 'popular':
+                        return reviewsB - reviewsA;
+                    case 'featured':
+                    case 'newest':
+                    default:
+                        return 0;
+                }
+            });
+
+            products.forEach(product => container.appendChild(product));
+        }
+
+        // Price range filter function
+        function filterByPriceRange(priceRange) {
+            const products = document.querySelectorAll('.product-card');
+            let minPrice = 0, maxPrice = Infinity;
+
+            switch(priceRange) {
+                case '0-2000':
+                    maxPrice = 2000;
+                    break;
+                case '2000-5000':
+                    minPrice = 2000;
+                    maxPrice = 5000;
+                    break;
+                case '5000-10000':
+                    minPrice = 5000;
+                    maxPrice = 10000;
+                    break;
+                case '10000+':
+                    minPrice = 10000;
+                    break;
+                case 'all':
+                    minPrice = 0;
+                    maxPrice = Infinity;
+                    break;
+            }
+
+            products.forEach(product => {
+                const productName = product.querySelector('.product-name').textContent;
+                const price = productData[productName]?.price || 0;
+                
+                if (price >= minPrice && price <= maxPrice) {
+                    product.style.display = 'flex';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Event listeners for sorting
+        document.getElementById('sort').addEventListener('change', function(e) {
+            sortProducts(e.target.value);
+        });
+
+        // Event listeners for price range filtering
+        document.getElementById('price').addEventListener('change', function(e) {
+            filterByPriceRange(e.target.value);
+        });
+
+        // Apply filters button
+        document.querySelector('.filter-group button').addEventListener('click', function() {
+            const sortValue = document.getElementById('sort').value;
+            const priceValue = document.getElementById('price').value;
+            
+            filterByPriceRange(priceValue);
+            sortProducts(sortValue);
+            
+            alert('Filters applied! Sorted by: ' + sortValue.replace('-', ' ') + ' | Price range: ' + priceValue.replace('-', ' to '));
+        });
+
+        // Category Filter
+        function filterCategory(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'flex';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Shopping Cart Management
+        let cart = [];
+        let selectedPayment = null;
+
+        // Load cart from localStorage
+        function loadCart() {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+            updateCartIcon();
+        }
+
+        // Add to Cart functionality - Redirect to Cart Page
+        document.querySelectorAll('.btn:not(.btn-wishlist)').forEach(btn => {
+            if (btn.textContent === 'Add to Cart') {
+                btn.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    const priceText = productCard.querySelector('.current-price').textContent;
+                    const price = parseInt(priceText.replace('₹', '').replace(',', ''));
+                    
+                    // Add to cart
+                    const existingItem = cart.find(item => item.name === productName);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            name: productName,
+                            price: price,
+                            quantity: 1,
+                            id: Date.now()
+                        });
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartIcon();
+                    
+                    // Show notification
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background-color: #a0d995;
+                        color: #1a5f7a;
+                        padding: 1rem 1.5rem;
+                        border-radius: 5px;
+                        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                        z-index: 2000;
+                        font-weight: bold;
+                        animation: slideIn 0.3s ease;
+                    `;
+                    notification.textContent = `✓ ${productName} added to cart!`;
+                    document.body.appendChild(notification);
+                    
+                    // Redirect to cart page after 1.5 seconds
+                    setTimeout(() => {
+                        window.location.href = 'cart.html';
+                    }, 1500);
+                });
+            }
+        });
+
+        // Cart Functions
+        function updateCartIcon() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+        }
+
+
+
+        // Wishlist functionality
+        document.querySelectorAll('.btn-wishlist').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent === '♡') {
+                    this.textContent = '♥';
+                    this.style.color = '#ff6b6b';
+                } else {
+                    this.textContent = '♡';
+                    this.style.color = '#a0d995';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

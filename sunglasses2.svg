@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 180">
+  <defs>
+    <radialGradient id="designerLens" cx="40%" cy="40%" r="65%">
+      <stop offset="0%" style="stop-color:#6b4423;stop-opacity:0.8" />
+      <stop offset="70%" style="stop-color:#4a2c1a;stop-opacity:0.95" />
+      <stop offset="100%" style="stop-color:#2a1810;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="tortoiseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b6f47;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#6b5436;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5a453a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Left lens frame (rectangular/wayfarer style) -->
+  <rect x="35" y="60" width="70" height="60" rx="8" fill="url(#tortoiseGrad)" stroke="#3a3a2a" stroke-width="2.5"/>
+  
+  <!-- Left designer lens with brown tint -->
+  <rect x="39" y="64" width="62" height="52" rx="6" fill="url(#designerLens)" stroke="#2a1810" stroke-width="1"/>
+  
+  <!-- Left lens gradient overlay -->
+  <rect x="40" y="65" width="60" height="50" rx="5" fill="none" stroke="#8b7355" stroke-width="0.5" opacity="0.4"/>
+  
+  <!-- Left lens reflection -->
+  <ellipse cx="55" cy="75" rx="12" ry="15" fill="white" opacity="0.12"/>
+  <ellipse cx="70" cy="95" rx="10" ry="12" fill="white" opacity="0.06"/>
+  
+  <!-- Bridge (tortoise brown) -->
+  <rect x="110" y="85" width="30" height="10" rx="5" fill="#5a453a" stroke="#3a3a2a" stroke-width="1.5"/>
+  <ellipse cx="125" cy="85" rx="16" ry="5" fill="#7a6545" opacity="0.5"/>
+  
+  <!-- Right lens frame -->
+  <rect x="145" y="60" width="70" height="60" rx="8" fill="url(#tortoiseGrad)" stroke="#3a3a2a" stroke-width="2.5"/>
+  
+  <!-- Right designer lens -->
+  <rect x="149" y="64" width="62" height="52" rx="6" fill="url(#designerLens)" stroke="#2a1810" stroke-width="1"/>
+  
+  <!-- Right lens gradient overlay -->
+  <rect x="150" y="65" width="60" height="50" rx="5" fill="none" stroke="#8b7355" stroke-width="0.5" opacity="0.4"/>
+  
+  <!-- Right lens reflection -->
+  <ellipse cx="165" cy="75" rx="12" ry="15" fill="white" opacity="0.12"/>
+  <ellipse cx="180" cy="95" rx="10" ry="12" fill="white" opacity="0.06"/>
+  
+  <!-- Left temple -->
+  <path d="M 35 75 Q 20 70 10 85" stroke="#5a453a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 35 75 Q 20 70 10 85" stroke="#8b7355" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3"/>
+  
+  <!-- Right temple -->
+  <path d="M 215 75 Q 230 70 240 85" stroke="#5a453a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 215 75 Q 230 70 240 85" stroke="#8b7355" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3"/>
+  
+  <!-- Decorative logo engraving on left temple -->
+  <text x="22" y="105" font-size="6" fill="#7a6545" opacity="0.6">LUXE</text>
+</svg>
